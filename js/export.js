@@ -1,8 +1,9 @@
 // ─── Email Schedule ───────────────────────────────────────────────
 
 async function emailSchedule() {
-  const { data: { user } } = await getSupabaseClient().auth.getUser();
-  if (!user) { alert('Please sign in first.'); return; }
+  const toEmail = prompt('Enter the email address to send the schedule to:');
+  if (!toEmail || !toEmail.trim()) return;
+  const recipient = toEmail.trim();
 
   const btn = document.getElementById('emailScheduleBtn');
   if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
@@ -35,10 +36,10 @@ async function emailSchedule() {
 
   try {
     await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-      to_email:      user.email,
+      to_email:      recipient,
       schedule_html: scheduleHtml,
     });
-    alert(`Schedule sent to ${user.email}`);
+    alert(`Schedule sent to ${recipient}`);
   } catch (err) {
     console.error('EmailJS error:', err);
     alert('Failed to send. Please try again.');
